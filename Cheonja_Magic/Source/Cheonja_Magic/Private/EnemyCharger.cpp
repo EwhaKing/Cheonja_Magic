@@ -2,6 +2,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "GameFramework/DamageType.h"
 #include "Components/SkeletalMeshComponent.h"
+#include "Engine/HitResult.h"
 #include "GameFramework/CharacterMovementComponent.h"
 
 AEnemyCharger::AEnemyCharger()
@@ -62,10 +63,12 @@ void AEnemyCharger::Tick(float DeltaTime)
 
 	// 돌진 이동. sweep=true: 벽에 부딪히면 멈춤.
 	FHitResult Hit;
-	AddActorWorldOffset(DashDir * DashSpeed * DeltaTime, true, &Hit);
+	AddActorWorldOffset(DashDir * DashSpeed * GetSpeedMultiplier() * DeltaTime, true, &Hit);
 
-	if (!bHitThisDash && IsValid(PlayerPawn) &&
-		FVector::DistSquared(GetActorLocation(), GetPlayerTargetLocation()) <= FMath::Square(HitRadius))
+	// 플레이어 몸(캡슐)에 막혀 머리까지 닿지 못한 경우도 피격으로 처리.
+	const bool bTouchedPlayer = Hit.bBlockingHit && Hit.GetActor() == PlayerPawn.Get();
+	if (!bHitThisDash && IsValid(PlayerPawn) && (bTouchedPlayer ||
+		FVector::DistSquared(GetActorLocation(), GetPlayerTargetLocation()) <= FMath::Square(HitRadius)))
 	{
 		bHitThisDash = true;  // 한 번의 돌진에 한 번만 피격
 		UGameplayStatics::ApplyDamage(PlayerPawn, AttackDamage, GetController(), this, UDamageType::StaticClass());

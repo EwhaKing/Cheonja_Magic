@@ -1,0 +1,6 @@
+﻿"---","Character","Reading","MagicType","Description","Icon","MagicClass","BulletsPerDraw"
+"0","水","물 수","테스트용","현재 인식 데이터가 있는 유일한 한자입니다. 동작 확인용이며 기획안의 기본 마법에는 없습니다.","None","/Script/CoreUObject.Class'/Script/Cheonja_Magic.HanjaProjectileMagic'","6"
+"1","火","불 화","공격 · 발사체","화염을 발사합니다. 화염은 직선으로 이동하며 충돌한 적에게 피해를 입힙니다.","None","/Script/CoreUObject.Class'/Script/Cheonja_Magic.HanjaProjectileMagic'","6"
+"2","木","나무 목","공격 · 속박","가시 덩굴을 생성하여 적의 움직임을 속박하고 지속적으로 피해를 입힙니다.","None","None","6"
+"3","血","피 혈","회복 · 즉시","생명력을 불어넣어 자신의 체력을 즉시 회복합니다.","None","None","6"
+"4","反","돌이킬 반","방어 · 반사","적의 공격을 막아내고 날아오는 투사체를 되돌려 보냅니다.","None","None","6"

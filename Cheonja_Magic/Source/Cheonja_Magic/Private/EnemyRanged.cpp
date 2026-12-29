@@ -1,6 +1,5 @@
 #include "EnemyRanged.h"
 #include "EnemyProjectile.h"
-#include "Engine/World.h"
 
 AEnemyRanged::AEnemyRanged()
 {
@@ -10,13 +9,14 @@ AEnemyRanged::AEnemyRanged()
 	AttackDamage = 10.f;
 	bFlying = true;
 	bApproachDuringCooldown = false;
+	ProjectileClass = AEnemyProjectile::StaticClass();   // BP에서 교체 가능
 }
 
 void AEnemyRanged::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
-	if (State == EEnemyState::Dead || BobAmplitude <= 0.f)
+	if (State == EEnemyState::Dead || HasStatus(EEnemyStatus::Stop) || BobAmplitude <= 0.f)
 	{
 		return;
 	}
@@ -30,21 +30,6 @@ void AEnemyRanged::Tick(float DeltaTime)
 
 void AEnemyRanged::PerformAttack()
 {
-	if (ProjectileClass && IsValid(PlayerPawn))
-	{
-		const FVector Muzzle = GetActorLocation() + GetActorForwardVector() * MuzzleForwardOffset;
-		const FRotator Aim = (GetPlayerTargetLocation() - Muzzle).Rotation();
-
-		FActorSpawnParameters Params;
-		Params.Owner = this;
-		Params.Instigator = this;
-		Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
-
-		if (AEnemyProjectile* Proj = GetWorld()->SpawnActor<AEnemyProjectile>(ProjectileClass, Muzzle, Aim, Params))
-		{
-			USceneComponent* TargetPoint = IsValid(PlayerHead) ? PlayerHead.Get() : PlayerPawn->GetRootComponent();
-			Proj->InitProjectile(AttackDamage, PlayerPawn, TargetPoint);
-		}
-	}
+	FireProjectile(ProjectileClass, MuzzleForwardOffset);
 	FinishAttack();  // 발사는 즉발
 }

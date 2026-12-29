@@ -24,6 +24,7 @@ public:
 
 protected:
 	virtual void PerformAttack() override;
+	virtual void CancelAttack() override;
 	void DoHitCheck();
 
 	FTimerHandle HitTimer;
