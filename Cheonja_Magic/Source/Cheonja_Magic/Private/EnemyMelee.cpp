@@ -18,6 +18,12 @@ void AEnemyMelee::PerformAttack()
 	GetWorldTimerManager().SetTimer(EndTimer, this, &AEnemyMelee::FinishAttack, Duration, false);
 }
 
+void AEnemyMelee::CancelAttack()
+{
+	GetWorldTimerManager().ClearTimer(HitTimer);
+	GetWorldTimerManager().ClearTimer(EndTimer);
+}
+
 void AEnemyMelee::DoHitCheck()
 {
 	if (State != EEnemyState::Attacking || !IsValid(PlayerPawn))
